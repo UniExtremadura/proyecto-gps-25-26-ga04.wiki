@@ -349,6 +349,21 @@ Responsabilidades:
 - RF-4.x depende de endpoints de Cuentas, Catálogo, Merch, Analítica y Reco.
 - RF-3.2/3.3 dependen de RF-3.1 y de ventanas temporales (RNF-5).
 - RF-2.4 alimenta RF-3.4 y RF-3.2.
+```mermaid
+graph TD;
+    RF-3.4-->RF-3.1;
+    RF-3.4-->RF-1.x;
+    RF-1.4-->RF-1.3;
+    RF-1.4-->RNF-4;
+    RF-3.2-->RF-3.1;
+    RF-3.2-->RNF-5;
+    RF-3.3-->RF-3.1;
+    RF-3.3-->RNF-5;
+    RF-2.4-->RF-3.4;
+    RF-2.4-->RF-3.2;
+    RF-2.3-->Cuentas,Merch,Stripe;
+    RF-4.x-->Cuentas,Catálogo,Merch,Analítica,Reco;
+```
 
 ### 6. Granularidad: épicas → funcionalidades → historias
 
