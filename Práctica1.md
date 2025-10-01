@@ -1,0 +1,452 @@
+# WikiGPS GA04
+
+## Definición de la empresa software
+
+La empresa de desarrollo es Undersounds, una empresa orientada en la venta y reproducción de música online, aunque permite la descarga de la misma una vez se compre. Además, permite a los artistas vender contenido adicional a la música, como merchandising. La web servirá también como un foro de noticias, donde aparecerán las noticias más relevantes del mundo de la música.
+
+## Definición del equipo de trabajo
+
+El equipo será organizado en cinco diferentes roles. Estos roles serán asignados a cada miembro de manera que nos organicemos mejor, aprovechemos mejor el tiempo y cumplamos determinadas funciones específicas asignadas a cada integrante del grupo.  
+
+Product Owner: Leonardo Toro Reyman
+
+Scrum Master: José Luis Blázquez Muñoz
+
+Tech Leader: Víctor Serrano Pérez
+
+DevOps/QA: Manuel Alonso González
+
+Developer: Sergio Vázquez Pozo
+
+## Team charter
+
+### Conexión y frecuencia
+- Frecuencia de conexión: diariamente (o cada dos días como máximo).  
+- Reuniones conjuntas: fines de semana para trabajo más extenso si hace falta.
+
+### Respuesta a mensajes
+- Responder mensajes por WhatsApp diariamente; objetivo 0–4 h.  
+- En cualquier caso no superar 2 días sin respuesta.
+
+### Ausencias y falta de implicación
+- Si un miembro desaparece muchos días sin motivo o abandona el trabajo:
+  - Se informará a los profesores y, tras evaluación, se procederá a la expulsión del grupo de trabajo si procede.
+  - La persona expulsada deberá aprobar la asignatura por otra modalidad.
+- Ausencias planeadas >3–4 días:
+  - Avisar por el grupo de WhatsApp.
+  - Adelantar trabajo y dejar tareas documentadas para liberar carga al resto.
+
+### Comunicación con el profesorado
+- Preferible vía reuniones semanales con el profesor.
+- Tutorías y videollamadas cuando sea necesario; en ausencia, contactar por correo universitario.
+
+### Entorno para intercambio de información
+- Canal principal: grupo de WhatsApp creado para el proyecto.
+
+## Qué necesitamos para trabajar bien
+
+### Reuniones
+- Una reunión semanal en los laboratorios para decisiones importantes.
+- Comunicación diaria continua por WhatsApp.
+
+### Horarios / disponibilidad
+- Sergio Vázquez Pozo:
+  - L: 13:30–14:50, 20:00–22:00
+  - M: 12:00–14:30, 20:00–22:00
+  - X: 13:30–14:50, 20:00–22:00
+  - J: 13:30–14:50, 20:00–22:00
+  - V/S/D: disponibilidad total
+- José Luis Blázquez Muñoz:
+  - L y X: 4:30–21:00
+  - M, V y S: 9:00–14:00
+- Víctor Serrano Pérez:
+  - L: 14:00–22:00
+  - M: 11:30–14:00, 20:00–22:00
+  - X: 14:00–22:00
+  - J: 20:00–22:00
+  - V y D: disponibilidad total
+- Manuel Alonso González:
+  - L, X, V: 16:00–21:00
+  - M: 9:00–13:30
+  - S y D: disponibilidad total
+- Leonardo Toro Reyman:
+  - L, X, J: 13:30–21:00
+  - M: 11:30–14:00
+  - V/S/D: 16:00–20:00
+
+### Decisiones
+- Se tomarán en reuniones tras debate y acuerdo de todos los miembros.
+
+### Conflictos / feedback
+- Resolver en reuniones plenarias.
+- Feedback continuo por revisiones internas, reuniones y tutorías.
+
+### Calidad técnica
+- Revisiones: mínimo 2 revisores por PR.
+- Tamaño máximo de PR recomendado: ≤ 400 LOC.
+- Pruebas: unitarias e integración.
+- Estándares: guía de estilo y límites de complejidad.
+
+### Flow (WIP / timeboxing)
+- Marco: Scrum, sprints de 3 semanas.
+- Timeboxing:
+  - Daily: 15 min
+  - Planning: 2 h por sprint
+  - Refinement: 1 h/semana
+  - Review: 1 h
+  - Retrospectiva: 1 h
+- Políticas de entrada: Definition of Ready; historias ≤ 1–2 días; swarming antes de comenzar tareas nuevas.
+
+### Herramientas
+- Código: GitHub (modelo de ramas acordado: trunk-based o GitFlow).
+- Gestión de trabajo: Jira (workflow y estados definidos).
+
+### Visibilidad y seguimiento
+- Métricas: DORA (freq. despliegue, lead time, tasa fallo, MTTR), CFD, burndown/burnup, throughput, defectos, cobertura.
+- Riesgos / decisiones: mantener risk log y ADRs; responsables asignados.
+- Compromisos: actualizar estado de historias diariamente; políticas para bloqueo/expedite.
+
+### Compromisos operativos
+- Actualizar la wiki y DECISIONS tras cambios arquitectónicos o de contrato.
+- Registrar ausencias y delegación de tareas en el grupo de WhatsApp.
+- Mantener comunicación activa y respetar los timeboxes establecidos.
+
+## Definición del producto a desarrollar
+
+El objetivo es transformar la aplicación monolítica UnderSounds (desarrollada en la asignatura de Programación en Internet) en una plataforma basada en microservicios para mejorar escalabilidad, mantenibilidad y despliegue independiente. Se propone dividir la funcionalidad en tres servicios principales: Usuarios, Contenido y Estadísticas.
+
+### Servicio de gestión de usuarios
+
+Responsabilidades:
+- Gestión de cuentas: registro, creación, edición de perfil.
+- Autenticación/autorización: inicio de sesión, verificación de credenciales, emisión y renovación de tokens (access + refresh), cierre de sesión.
+- Recuperación de contraseña y soporte OAuth.
+- Gestión de roles y relaciones: usuario, artista, discográfica; asociación de cuentas a entidades artista.
+- Exposición de endpoints REST para autenticación y gestión de perfiles.
+- Centralización de verificación de tokens y estrategias de auth para otros microservicios.
+- Emisión de eventos relevantes: registro, login, cambios críticos, compras asociadas a la cuenta.
+- Documentar variables de entorno, secretos y requisitos de sesión.
+- Soporte para verificación de tokens por parte de otros servicios.
+
+### Servicio de contenido
+
+Responsabilidades:
+- Gestión del catálogo: artistas, álbumes, pistas, noticias, conciertos y merchandising.
+- Almacenamiento y entrega de ficheros asociados: portadas, pistas, imágenes de merchandising.
+- APIs públicas para listar, buscar, visualizar y descargar contenido (consumidas por el frontend).
+- Procesamiento de uploads: validaciones (tipo, tamaño), almacenamiento y generación de URLs públicas.
+- Conversión de formatos de audio delegada a jobs en background (reutilizando lógica de AudioConverterService).
+- Migración de controladores/servicios del monolito (ej. AlbumController, AudioConverterService) y traslado de factories, DAOs y modelos relacionados.
+- Emisión de eventos (p. ej. track_subido, album_publicado) para que el servicio de estadísticas los consuma.
+- Validación de permisos consultando al servicio de usuarios cuando sea necesario.
+
+### Servicio de estadísticas
+
+Responsabilidades:
+- Ingesta de eventos generados por los demás servicios (reproducciones, likes, compras, publicaciones).
+- Normalización y enriquecimiento de eventos cuando proceda.
+- Detección y evitación de duplicados.
+- Procesamiento para generar series temporales, agregados y vistas preparadas para consulta (KPIs, rankings, tendencias).
+- Gestión de retención y caducidad de datos, y trazabilidad del origen de cada dato.
+- Exposición de APIs para consulta eficiente de métricas y dashboards.
+
+### Resumen y conclusiones
+
+- Se propone extraer tres dominios autónomos del monolito: usuarios, contenido y estadísticas.
+  - Usuarios: centraliza identidad y autorización.
+  - Contenido: gestiona catálogo, ficheros y operaciones sobre artistas/álbumes/merch.
+  - Estadísticas: agrega eventos y expone métricas para dashboards.
+- Cada servicio será autónomo, con su propia responsabilidad para facilitar escalado y permitir que la aplicación siga operando aunque alguno de los servicios esté degradado.
+- Comunicación entre servicios mediante REST para consultas y un bus de eventos (o cola) para notificaciones/consistencia eventual.
+- Documentar en la wiki: contratos API, eventos, variables .env y plan de migración desde el monolito.
+
+## Identificación del modelo del proceso de desarrollo a seguir
+
+- Modelo: Scrum (iterativo e incremental).
+- Sprint length: 3 semanas (establecido).
+- Roles (asignados):
+  - Product Owner: responsable de la visión, valor de negocio y priorización del Product Backlog.
+  - Scrum Master: facilita ceremonias, protege el timebox y mejora el flujo del equipo.
+  - Tech Leader: define dirección técnica, arquitectura y gestión de deuda/riesgos.
+  - DevOps / QA: estrategia de pruebas (unitarias, integración, e2e) y entrega continua (CI/CD).
+  - Developer: implementación, modelado y tareas de ingeniería.
+
+## Definición del proceso de desarrollo
+
+### Artefactos y su gestión
+- Product Backlog
+  - Compuesto por historias de usuario derivadas de los requisitos.
+  - Priorizar por valor/urgencia/riesgo.
+  - Mantener refinado para ≥ 2 sprints futuros (con DoR).
+  - Herramienta: Jira (epics, stories, tasks, bugs).
+- Sprint Backlog
+  - Ítems seleccionados para el sprint con Sprint Goal claro.
+  - Desglosar en tareas con estimación y responsable.
+- Incremento / Definition of Done (DoD)
+  - Código integrado y revisado.
+  - Tests unitarios y de integración ejecutados y con cobertura aceptada.
+  - Pipeline CI verde (build + tests).
+  - Documentación de API y cambios (si aplica).
+  - ADRs actualizados si se ha tomado una decisión técnica.
+  - Despliegue en entorno de staging o demo funcional.
+
+### Ceremonias y timeboxing (frecuencia y duración)
+- Sprint Planning (al inicio de cada sprint)
+  - Objetivo: definir Sprint Goal y seleccionar ítems.
+  - Duración recomendada: 2 h (ya acordada).
+- Daily Scrum (diaria)
+  - Formato: 15 min, foco en impedimentos y sincronización.
+- Backlog Refinement
+  - Cadencia: 1 h/semana; mantener historias con DoR.
+- Sprint Review / Demo
+  - Duración: 1 h; demo en entorno real y recogida de feedback.
+- Retrospective
+  - Duración: 1 h; identificar acciones de mejora y responsables.
+
+### Definiciones y checklists útiles
+- Definition of Ready (DoR) — mínima para que una historia entre al sprint:
+  - Título y descripción claros.
+  - Criterios de aceptación definidos.
+  - Estimación (story points).
+  - Dependencias identificadas.
+  - Datos / API / mocks necesarios disponibles.
+  - Tamaño ≤ 1–2 días de trabajo (o dividir).
+- Definition of Done (DoD) — checklist para considerar terminado:
+  - Código implementado y revisado (mín. 2 revisores).
+  - Tests unitarios e integración añadidos y pasados.
+  - Linter y formato aplicados.
+  - Pipeline CI verde.
+  - Documentación y cambio en la wiki si cambia el contrato.
+  - Despliegue a staging (si aplica) o evidencia de funcionamiento.
+  - PR ≤ 400 LOC preferible.
+- Plantilla de Historia de Usuario
+  - Como [rol] quiero [acción] para [beneficio].
+  - Criterios de aceptación (lista).
+  - Estimación (story points).
+  - Dependencias / notas técnicas.
+
+### Estimación
+- Método recomendado: Planning Poker + story points (fibonacci o t-shirt sizing).
+- Relative sizing por equipo; recalibrar cada 2 sprints si hay desviaciones.
+- Política de WIP: limitar tareas en progreso por persona (swarming recomendado para items críticos).
+
+### Calidad y pruebas
+- Tipos de pruebas: unitarias, integración, e2e (CI).
+- Coverage mínimo objetivo: definir porcentaje (p. ej. 70–80% en módulos críticos).
+- Pipeline CI: build → lint → tests → deploy a staging (on green).
+- QA: criterios de aceptación deben incluir pasos reproducibles para QA.
+
+### Métricas de seguimiento
+- Métricas de entrega: DORA (freq. despliegue, lead time, tasa de fallo de cambio, MTTR).
+- Métricas de equipo: cycle time, throughput, WIP, burndown/burnup.
+- Calidad: defectos abiertos/cerrados, cobertura de tests.
+- Seguimiento: dashboards en Jira/CI para visibilidad semanal.
+
+### Gestión de riesgos y decisiones
+- Mantener ADRs (Architecture Decision Records) en repo/wiki.
+- Risk log con responsables y mitigaciones.
+- Revisiones técnicas periódicas (Tech Lead + Devs) para deuda técnica.
+
+### Comunicación y coordinación
+- Team Charter vigente: normas de comunicación, respuesta y ausencias.
+- Canales: WhatsApp para operación, Jira para tareas, GitHub para código.
+- Reuniones de coordinación con profesor: reuniones semanales y tutorías.
+
+### Operativa de releases y despliegue
+- Strategy: CI/CD con despliegues a staging por cada merge a main; releases etiquetadas.
+- Rollback: procesos definidos y documentación de pasos.
+- Entornos: local → staging → production (si aplica en demo).
+
+### Sugerencias adicionales (mejoras prácticas)
+- Mantener backlog groomed con historias pequeñas y verticales.
+- Usar Definition of Ready estricta para evitar scope creep.
+- Automatizar tareas repetitivas (linters, hooks, templates PR).
+- Registrar decisiones y razones en ADRs; enlazar ADRs desde issues/PRs relevantes.
+
+### Compromisos del equipo
+- Mantener Product Backlog priorizado y refinado.
+- Cumplir timeboxes y asistir a ceremonias.
+- Actualizar la wiki y DECISIONS cuando haya cambios relevantes.
+- Garantizar revisiones y pruebas antes de merge.
+
+## Requisitos para plataforma de artistas independientes
+
+### 1. Contexto y alcance
+- Dominio: plataforma para artistas independientes con catálogo musical, merchandising, noticias, usuarios y pagos.
+- Estado del proyecto:
+    - Backend: Express + Mongo con módulos separados por dominio.
+        - Archivos relevantes:
+            ```text
+            server.js
+            AccountController.js, AccountRoutes.js, Account.js, AccountDAO.js
+            ArtistController.js, ArtistRoutes.js, Artistas.js, ArtistDAO.js
+            AlbumController.js, AlbumRoutes.js, Album.js, AlbumDAO.js
+            MerchandisingController.js, MerchandisingRoutes.js, Merchandising.js, MerchandisingDAO.js
+            NewsController.js, NewsRoutes.js, News.js, NewsDAO.js
+            AudioConverterService.js
+            db.js, passport.js
+            ```
+    - Frontend: React + Vite con páginas, contextos y servicios API.
+        - Páginas: `DiscoverPage.jsx`, `ArtistProfile.jsx`, `AlbumPage.jsx`, `TshirtPage.jsx`, `News.jsx`, `CarritoPage.jsx`
+        - Contextos: `AuthContext.jsx`, `AlbumContext.jsx`, `CartContext.jsx`, `PlayerContext.jsx`
+        - Servicios HTTP: `authService.js`, `artistService.js`, `merchandisingService.js`, `newsService.js`
+- Objetivo pendiente: estadísticas y recomendaciones; refactor a microservicios con BDs separadas (mantener integraciones externas ya existentes).
+
+### 2. Vista de microservicios y BDs (propuesta)
+- Servicio de Cuentas (BD: Mongo Accounts): registro, login, roles, métodos de pago referenciados a Stripe.
+- Servicio de Catálogo (BD: Mongo Catalog): artistas, álbumes, pistas, metadatos.
+- Servicio de Merchandising (BD: Mongo Merch): productos, stock, pedidos (Stripe gestiona pagos).
+- Servicio de Noticias (BD: Mongo News): noticias y contenidos editoriales.
+- Servicio de Media (BD: Mongo Media o almacenamiento objeto + metadatos): subida y conversión de audio (FFmpeg).
+- Servicio de Eventos y Analítica (BD: Mongo Analytics o TS-DB): ingestión de eventos y agregados.
+- Servicio de Recomendaciones (BD: Mongo Reco o cache): recomendaciones calculadas sobre Analítica y Catálogo.
+- Gateway / API pública: enrutado y auth; puede derivarse del `server.js` actual.
+
+### 3. Requisitos funcionales (RF)
+
+#### RF-1 Contenidos (Catálogo / Media)
+- RF-1.1 Alta/edición de artista (bio, géneros, links).
+- RF-1.2 Alta/edición de álbum (portada, pistas, metadatos).
+- RF-1.3 Subida de pistas y conversión a formatos (MP3, FLAC, WAV).
+- RF-1.4 Streaming/preview y descarga post-compra.
+- RF-1.5 Búsqueda/filtrado por artista, género, álbum y texto.
+- RF-1.6 Noticias y destacados editoriales.
+
+#### RF-2 Usuarios (Cuentas / Merch)
+- RF-2.1 Registro/login (email/password, OAuth Google), gestión de perfiles.
+- RF-2.2 Roles (admin, artista, fan) y autorización.
+- RF-2.3 Carrito, pedidos y pagos con Stripe; facturación.
+- RF-2.4 Seguimiento de artistas, likes a pistas/álbumes.
+
+#### RF-3 Estadísticas y recomendaciones (Analítica / Reco)
+- RF-3.1 Ingesta de eventos: reproducciones, likes, follows, compras.
+- RF-3.2 KPIs: reproducciones por artista/álbum, usuarios activos, conversión, ventas por periodo.
+- RF-3.3 Rankings: top artistas/álbumes/tracks por periodo.
+- RF-3.4 Recomendaciones personalizadas: “Para ti”, similares, continuar escuchando.
+- RF-3.5 Tendencias globales y por género.
+- RF-3.6 Exportación de métricas para artistas (panel).
+
+#### RF-4 Front-end
+- RF-4.1 Descubrir y explorar con listas “Top”, “Novedades”, “Para ti”.
+- RF-4.2 Perfil de artista y álbum con previews.
+- RF-4.3 Carrito y checkout Stripe.
+- RF-4.4 Panel de usuario/artista con actividad y métricas.
+- RF-4.5 Gestión de sesión y estados globales (contexts).
+
+### 4. Requisitos no funcionales (RNF)
+- RNF-1 Escalabilidad horizontal por servicio; BD propia por servicio.
+- RNF-2 Observabilidad: logs estructurados, métricas, trazas distribuidas.
+- RNF-3 Seguridad: JWT, OAuth, RBAC, validación, rate limiting, CORS.
+- RNF-4 Rendimiento: p95 < 300 ms en lecturas de catálogo; streaming fluido.
+- RNF-5 Consistencia: eventual entre servicios mediante eventos.
+- RNF-6 Resiliencia: reintentos idempotentes en colas/eventos; circuit breakers.
+- RNF-7 Privacidad: minimización de datos personales; cumplimiento de consentimientos.
+
+### 5. Dependencias entre requisitos
+- RF-3.4 depende de RF-3.1 y del Catálogo (RF-1.x).
+- RF-1.4 depende de RF-1.3 y RNF-4.
+- RF-2.3 depende de Cuentas, Merch y Stripe.
+- RF-4.x depende de endpoints de Cuentas, Catálogo, Merch, Analítica y Reco.
+- RF-3.2/3.3 dependen de RF-3.1 y de ventanas temporales (RNF-5).
+- RF-2.4 alimenta RF-3.4 y RF-3.2.
+
+### 6. Granularidad: épicas → funcionalidades → historias
+
+- Épica E1: Contenidos (Catálogo / Media)
+    - F1: CRUD de artistas y álbumes
+        - H1.1: Como admin, creo/edito artista (validaciones, persistencia).
+        - H1.2: Como artista, subo portada y metadatos de álbum (formatos, estado borrador/publicado).
+    - F2: Subida y conversión de audio
+        - H2.1: Subo pista y se convierte a MP3/FLAC/WAV (job asíncrono, estados).
+        - H2.2: Preview 30s sin login; completo tras compra (control de acceso).
+    - F3: Búsqueda y filtros
+        - H3.1: Busco por artista/álbum/género (respuesta < 300 ms).
+
+- Épica E2: Usuarios y pagos (Cuentas / Merch)
+    - F4: Autenticación y roles
+        - H4.1: Login JWT y OAuth Google (tokens, refresh).
+        - H4.2: RBAC admin/artista/fan (rutas protegidas).
+    - F5: Carrito y checkout
+        - H5.1: CRUD de ítems en carrito (persistencia por usuario).
+        - H5.2: Pago con Stripe y creación de pedido (webhook de confirmación).
+
+- Épica E3: Analítica y recomendaciones
+    - F6: Ingesta de eventos
+        - H6.1: Enviar evento “play” al reproducir (endpoint encola evento).
+        - H6.2: Enviar “like/follow/purchase” (esquema validado).
+    - F7: Métricas y rankings
+        - H7.1: Top 10 por semana (agregado diario).
+        - H7.2: KPIs por artista (filtros por fecha).
+    - F8: Recomendaciones personalizadas
+        - H8.1: “Para ti” basada en historial (mínimo 20 ítems, diversidad).
+        - H8.2: “Similares a este artista/álbum” (similitud por co-ocurrencia/tags).
+
+- Épica E4: Front-end
+    - F9: Descubrir/Explorar (DiscoverPage, ExplorePage)
+    - F10: Perfil de artista/álbum (ArtistProfile, AlbumPage)
+    - F11: Carrito y checkout (CarritoPage, merchandisingService)
+    - F12: Panel de métricas para artistas (UserProfile)
+
+### 7. Trazabilidad (arquitectura actual → microservicios)
+- Cuentas: extraer desde `AccountController.js`, `AccountRoutes.js`, `Account.js`, `AccountDAO.js`.
+- Catálogo: extraer `ArtistController.js`, `AlbumController.js` y modelos asociados.
+- Media: convertir `AudioConverterService.js` en Servicio Media con almacenamiento de ficheros.
+- Merchandising: extraer `MerchandisingController.js` y módulos.
+- Noticias: extraer módulos `News*`.
+- Analítica: nuevo servicio con endpoints de ingesta y lectura de KPIs.
+- Recomendaciones: nuevo servicio con endpoints cacheables.
+
+### 8. Datos y eventos (modelo lógico alto nivel)
+- Entidades: Usuario, Artista, Álbum, Pista, Producto, Pedido, Noticia, Evento.
+- Eventos a capturar: `track_played`, `track_liked`, `artist_followed`, `order_paid`, `page_view`.
+- Esquema mínimo de evento:
+    ```json
+    {
+        "timestamp": "...",
+        "userId": "...",        // opcional anon
+        "entityType": "...",
+        "entityId": "...",
+        "context": { "device": "...", "page": "..." },
+        "value": "..."          // ms escuchados, precio, etc.
+    }
+    ```
+- Propagación: cada servicio emite eventos; Analítica consume y agrega; Reco consulta Analítica y Catálogo.
+
+### 9. API sugerida (Analítica / Reco)
+- POST /events — ingesta de eventos (Analítica)
+- GET /analytics/kpis?artistId=&period=... — KPIs
+- GET /analytics/top?type=track|album|artist&period=... — rankings
+- GET /recommendations/for-user/:userId — “Para ti”
+- GET /recommendations/similar?type=artist|album&id=... — similares
+- GET /trending?genre=... — tendencias
+
+### 10. Criterios de aceptación clave
+- Reproducción registra evento `play` con duración escuchada.
+- Recomendaciones disponibles en < 500 ms p95 con caché caliente.
+- Top semanales actualizados cada 24 h y reflejan reproducciones únicas.
+- Compras confirmadas por webhook Stripe crean pedido “pagado” y habilitan descarga.
+
+### 11. Riesgos y supuestos
+- Supuesto: MongoDB por servicio; para Analítica se admite TS-DB si crece volumen.
+- Riesgo: duplicación de datos entre servicios; mitigación: eventos y proyecciones denormalizadas.
+- Riesgo: latencia entre ingesta y disponibilidad de KPIs; definir SLAs de frescura (p. ej., < 5 min).
+
+### 12. Métricas de calidad
+- Disponibilidad por servicio: 99.5% inicial.
+- Error rate API: < 0.5%.
+- Tiempo de conversión por pista: p95 < 2 min.
+- Frescura de KPIs: < 5 min (near-real-time); < 24 h (agregados batch).
+
+### 13. Impacto en el código actual
+- Extraer cada dominio a su servicio y BD:
+    - Cuentas: desde `AccountController.js`, `Account*`
+    - Catálogo: desde `ArtistController.js`, `AlbumController.js`
+    - Merchandising: desde `MerchandisingController.js`
+    - Noticias: desde `NewsController.js`
+    - Media: desde `AudioConverterService.js`
+    - Nuevo: Analítica y Recomendaciones (servicios y BDs nuevos)
+- Frontend:
+    - Añadir servicios API para analítica / reco y estados en context.
+    - Integrar secciones “Top”, “Tendencias”, “Para ti” en `DiscoverPage.jsx`, `ExplorePage.jsx`.
+    - Panel de métricas en `UserProfile.jsx` para artistas.
+
