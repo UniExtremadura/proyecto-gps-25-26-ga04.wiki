@@ -465,3 +465,63 @@ graph TD;
     - Integrar secciones “Top”, “Tendencias”, “Para ti” en `DiscoverPage.jsx`, `ExplorePage.jsx`.
     - Panel de métricas en `UserProfile.jsx` para artistas.
 
+## Cálculo del esfuerzo del equipo
+<table> 
+<tr>
+        <th></th>
+	<th>Horas por dias</th>
+	<th>Otros Proyectos</th>
+	<th>Tiempo Personal</th>
+	<th>Actividades Scrum</th>
+	<th>Horas-Esfuerzo Disponible</th>
+</tr>
+<tr>
+        <th>Manuel</th>
+	<th></th>
+	<th></th>
+	<th></th>
+	<th></th>
+	<th></th>
+</tr>
+<tr>
+        <th>Víctor</th>
+	<th></th>
+	<th></th>
+	<th></th>
+	<th></th>
+	<th></th>
+</tr>
+<tr>
+        <th>Sergio</th>
+	<th></th>
+	<th></th>
+	<th></th>
+	<th></th>
+	<th></th>
+</tr>
+<tr>
+        <th>José Luis</th>
+	<th></th>
+	<th></th>
+	<th></th>
+	<th></th>
+	<th></th>
+</tr>
+<tr>
+        <th>Leonardo</th>
+	<th></th>
+	<th></th>
+	<th></th>
+	<th></th>
+	<th></th>
+</tr>
+<tr>
+        <th>TOTAL/Día</th>
+	<th></th>
+	<th></th>
+	<th></th>
+	<th></th>
+	<th></th>
+</tr>
+
+</table>
