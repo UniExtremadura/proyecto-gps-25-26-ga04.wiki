@@ -1,6 +1,7 @@
 ## Definición de la empresa software
 
-La empresa de desarrollo es Undersounds, una empresa orientada en la venta y reproducción de música online, aunque permite la descarga de la misma una vez se compre. Además, permite a los artistas vender contenido adicional a la música, como merchandising. La web servirá también como un foro de noticias, donde aparecerán las noticias más relevantes del mundo de la música.
+La empresa de desarrollo es Undersounds, una empresa orientada en la venta y reproducción de música online, aunque permite la descarga de la misma una vez se compre en un formato sin compresión. Además, permite a los artistas vender contenido adicional a la música, como merchandising. La web servirá también como un foro de noticias, donde aparecerán las noticias más relevantes del mundo de la música y como portal para notificar las giras y conciertos que hagan los artistas en la plataforma.
+
 
 ## Definición del equipo de trabajo
 
