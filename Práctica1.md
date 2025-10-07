@@ -1,5 +1,3 @@
-# WikiGPS GA04
-
 ## Definición de la empresa software
 
 La empresa de desarrollo es Undersounds, una empresa orientada en la venta y reproducción de música online, aunque permite la descarga de la misma una vez se compre. Además, permite a los artistas vender contenido adicional a la música, como merchandising. La web servirá también como un foro de noticias, donde aparecerán las noticias más relevantes del mundo de la música.
@@ -411,23 +409,7 @@ graph TD;
 - Analítica: nuevo servicio con endpoints de ingesta y lectura de KPIs.
 - Recomendaciones: nuevo servicio con endpoints cacheables.
 
-### 8. Datos y eventos (modelo lógico alto nivel)
-- Entidades: Usuario, Artista, Álbum, Pista, Producto, Pedido, Noticia, Evento.
-- Eventos a capturar: `track_played`, `track_liked`, `artist_followed`, `order_paid`, `page_view`.
-- Esquema mínimo de evento:
-    ```json
-    {
-        "timestamp": "...",
-        "userId": "...",        // opcional anon
-        "entityType": "...",
-        "entityId": "...",
-        "context": { "device": "...", "page": "..." },
-        "value": "..."          // ms escuchados, precio, etc.
-    }
-    ```
-- Propagación: cada servicio emite eventos; Analítica consume y agrega; Reco consulta Analítica y Catálogo.
-
-### 9. API sugerida (Analítica / Reco)
+### 8. API sugerida (Analítica / Reco)
 - POST /events — ingesta de eventos (Analítica)
 - GET /analytics/kpis?artistId=&period=... — KPIs
 - GET /analytics/top?type=track|album|artist&period=... — rankings
@@ -435,24 +417,24 @@ graph TD;
 - GET /recommendations/similar?type=artist|album&id=... — similares
 - GET /trending?genre=... — tendencias
 
-### 10. Criterios de aceptación clave
+### 9. Criterios de aceptación clave
 - Reproducción registra evento `play` con duración escuchada.
 - Recomendaciones disponibles en < 500 ms p95 con caché caliente.
 - Top semanales actualizados cada 24 h y reflejan reproducciones únicas.
 - Compras confirmadas por webhook Stripe crean pedido “pagado” y habilitan descarga.
 
-### 11. Riesgos y supuestos
+### 10. Riesgos y supuestos
 - Supuesto: MongoDB por servicio; para Analítica se admite TS-DB si crece volumen.
 - Riesgo: duplicación de datos entre servicios; mitigación: eventos y proyecciones denormalizadas.
 - Riesgo: latencia entre ingesta y disponibilidad de KPIs; definir SLAs de frescura (p. ej., < 5 min).
 
-### 12. Métricas de calidad
+### 11. Métricas de calidad
 - Disponibilidad por servicio: 99.5% inicial.
 - Error rate API: < 0.5%.
 - Tiempo de conversión por pista: p95 < 2 min.
 - Frescura de KPIs: < 5 min (near-real-time); < 24 h (agregados batch).
 
-### 13. Impacto en el código actual
+### 12. Impacto en el código actual
 - Extraer cada dominio a su servicio y BD:
     - Cuentas: desde `AccountController.js`, `Account*`
     - Catálogo: desde `ArtistController.js`, `AlbumController.js`
@@ -464,6 +446,70 @@ graph TD;
     - Añadir servicios API para analítica / reco y estados en context.
     - Integrar secciones “Top”, “Tendencias”, “Para ti” en `DiscoverPage.jsx`, `ExplorePage.jsx`.
     - Panel de métricas en `UserProfile.jsx` para artistas.
+
+## Lote de requisitos descartados
+
+Descripción: conjunto de 10 requisitos funcionales sencillos y acotados que pueden sustituir funcionalidades más ambiciosas si no hay tiempo. Cada requisito incluye una breve descripción, criterio de aceptación y esfuerzo estimado.
+
+- RF-D1: Top estático / Popularidad básica  
+  - Descripción: Página "Top 10" generada a partir de un campo play_count en la BD.  
+  - Criterio de aceptación: lista ordenada por play_count que muestra portada, título y artista.  
+  - Esfuerzo: Bajo.  
+  - Archivos sugeridos: frontend DiscoverPage, servicio artistService / albumService.
+
+- RF-D2: Búsqueda de texto simple  
+  - Descripción: Búsqueda básica por nombre de artista o álbum (sin motor avanzado).  
+  - Criterio de aceptación: campo de búsqueda devuelve coincidencias parciales en 1s en datos de prueba.  
+  - Esfuerzo: Bajo.  
+  - Archivos sugeridos: routes de catálogo + frontend ExplorePage.
+
+- RF-D3: Like/Favoritos por usuario  
+  - Descripción: Permitir a usuarios marcar pistas/álbumes como favoritos; almacenar relación en Account.  
+  - Criterio de aceptación: botón de like funciona con sesión; lista de favoritos en perfil.  
+  - Esfuerzo: Bajo.  
+  - Archivos sugeridos: AccountController / AuthContext / PlayerContext.
+
+- RF-D4: Preview local de 30s  
+  - Descripción: Servir preview de 30 segundos desde ficheros existentes (sin DRM ni pagos).  
+  - Criterio de aceptación: preview reproduce 30s en Player y no requiere compra.  
+  - Esfuerzo: Bajo‑Medio.  
+  - Archivos sugeridos: Media endpoints mínimos + Player components.
+
+- RF-D5: Carrito simulado (sin Stripe)  
+  - Descripción: CRUD de carrito y confirmación de pedido en BD con estado "simulado" (no pago real).  
+  - Criterio de aceptación: crear pedido con estado pagado=false; vista de historial.  
+  - Esfuerzo: Medio.  
+  - Archivos sugeridos: merchandising routes + CartContext + CarritoPage.
+
+- RF-D6: Upload de portada (sin conversión de audio)  
+  - Descripción: Formulario para subir solo imágenes de portada y asociarlas a álbumes.  
+  - Criterio de aceptación: imagen subida accesible vía URL pública y asociada al álbum.  
+  - Esfuerzo: Bajo.  
+  - Archivos sugeridos: AlbumController, frontend AlbumPage / upload component.
+
+- RF-D7: CRUD de noticias con Markdown  
+  - Descripción: Gestión de noticias con contenido en Markdown y renderizado en frontend.  
+  - Criterio de aceptación: crear/editar/borrar noticia y mostrar HTML renderizado.  
+  - Esfuerzo: Bajo.  
+  - Archivos sugeridos: NewsController / NewsPage.
+
+- RF-D8: Perfil de artista editable por admin  
+  - Descripción: Interfaz para que un admin actualice bio, links y géneros de artistas.  
+  - Criterio de aceptación: formulario protegido por rol admin que persiste cambios.  
+  - Esfuerzo: Bajo.  
+  - Archivos sugeridos: ArtistController + páginas de administración.
+
+- RF-D9: Recomendaciones simples "Más como este" (basado en tags)  
+  - Descripción: Lista de artistas/álbumes similares usando etiquetas/géneros compartidos (heurística).  
+  - Criterio de aceptación: al ver un artista, aparecen 5 sugerencias con al menos 1 género en común.  
+  - Esfuerzo: Medio.  
+  - Archivos sugeridos: catalog service endpoint + frontend ArtistProfile.
+
+- RF-D10: Export CSV de métricas básicas  
+  - Descripción: Endpoint que exporta CSV con plays por pista en un rango de fechas (uso para entrega).  
+  - Criterio de aceptación: CSV descargable con columnas: trackId, title, artist, plays.  
+  - Esfuerzo: Bajo‑Medio.  
+  - Archivos sugeridos: nuevo analytics-lite route o controller + util CSV.
 
 ## Cálculo del esfuerzo del equipo
 <table> 
