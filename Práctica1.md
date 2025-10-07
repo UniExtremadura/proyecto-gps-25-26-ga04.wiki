@@ -598,3 +598,139 @@ Descripción: conjunto de 10 requisitos funcionales sencillos y acotados que pue
 </tr>
 
 </table>
+
+<table>
+<tr>
+        <th>Nombre</th>
+	<th>Tipo</th>
+	<th>Prioridad (0-10)</th>
+	<th>Estimación (horas-esfuerzo)</th>
+</tr>
+<tr>
+        <th>RF-1.1 Alta/edición de artista </th>
+	<th>Must have</th>
+	<th>10</th>
+	<th>10</th>
+</tr>
+<tr>
+        <th>RF-1.2 Alta/edición de álbum</th>
+	<th>Must have</th>
+	<th>10</th>
+	<th>10</th>
+</tr>
+<tr>
+        <th>RF-1.3 Subida de pistas y conversión a formatos (MP3, FLAC, WAV).</th>
+	<th>Must have</th>
+	<th>9</th>
+	<th>4</th>
+</tr>
+<tr>
+        <th>RF-1.4 Streaming/preview y descarga post-compra.</th>
+	<th>Must have</th>
+	<th>10</th>
+	<th>4</th>
+</tr>
+<tr>
+        <th>RF-1.5 Búsqueda/filtrado por artista, género, álbum y texto.</th>
+	<th>Must have</th>
+	<th>9</th>
+	<th>7</th>
+</tr>
+<tr>
+        <th>RF-1.6 Noticias y destacados editoriales.</th>
+	<th>Could have</th>
+	<th>4</th>
+	<th>5</th>
+</tr>
+<tr>
+        <th>RF-2.1 Registro/login (email/password, OAuth Google), gestión de perfiles.</th>
+	<th>Must have</th>
+	<th>10</th>
+	<th>5</th>
+</tr>
+<tr>
+        <th>RF-2.2 Roles (admin, artista, fan) y autorización.</th>
+	<th>Must have</th>
+	<th>9</th>
+	<th>5</th>
+</tr>
+<tr>
+        <th>RF-2.3 Carrito, pedidos y pagos con Stripe; facturación.</th>
+	<th>Must have</th>
+	<th>9</th>
+	<th>5</th>
+</tr>
+<tr>
+        <th>RF-2.4 Seguimiento de artistas, likes a pistas/álbumes.</th>
+	<th>Should have</th>
+	<th>7</th>
+	<th>4</th>
+</tr>
+<tr>
+        <th>RF-3.1 Ingesta de eventos: reproducciones, likes, follows, compras.</th>
+	<th>Should have</th>
+	<th>7</th>
+	<th>4</th>
+</tr>
+<tr>
+        <th>RF-3.2 KPIs: reproducciones por artista/álbum, usuarios activos, conversión, ventas por periodo.</th>
+	<th>Must have</th>
+	<th>9</th>
+	<th>6</th>
+</tr>
+<tr>
+        <th>RF-3.3 Rankings: top artistas/álbumes/tracks por periodo.</th>
+	<th>Should have</th>
+	<th>6</th>
+	<th>5</th>
+</tr>
+<tr>
+        <th>RF-3.4 Recomendaciones personalizadas: “Para ti”, similares, continuar escuchando.</th>
+	<th>Could have</th>
+	<th>4</th>
+	<th>4</th>
+</tr>
+<tr>
+        <th>RF-3.5 Tendencias globales y por género.</th>
+	<th>Could have</th>
+	<th>4</th>
+	<th>4</th>
+</tr>
+<tr>
+        <th>RF-3.6 Exportación de métricas para artistas (panel).</th>
+	<th>Should have</th>
+	<th>7</th>
+	<th>6</th>
+</tr>
+<tr>
+        <th>RF-4.1 Descubrir y explorar con listas “Top”, “Novedades”, “Para ti”.</th>
+	<th>Should have</th>
+	<th>7</th>
+	<th>5</th>
+</tr>
+<tr>
+        <th>RF-4.2 Perfil de artista y álbum con previews.</th>
+	<th>Must have</th>
+	<th>8</th>
+	<th>6</th>
+</tr>
+<tr>
+        <th>RF-4.3 Carrito y checkout Stripe.</th>
+	<th>Must have</th>
+	<th>8</th>
+	<th>6</th>
+</tr>
+<tr>
+        <th>RF-4.4 Panel de usuario/artista con actividad y métricas.</th>
+	<th>Should have</th>
+	<th>7</th>
+	<th>5</th>
+</tr>
+<tr>
+        <th>RF-4.5 Gestión de sesión y estados globales (contexts).</th>
+	<th>Must have</th>
+	<th>8</th>
+	<th>5</th>
+</tr>
+
+</table>
