@@ -525,3 +525,29 @@ graph TD;
 </tr>
 
 </table>
+
+## Priorización Requisitos
+<table>
+
+<tr>
+        <th>MoSCoW</th>
+	<th>Rango en escala 0–10</th>
+</tr>
+<tr>
+        <th>Must have (Imprescindible)</th>
+	<th>8-10</th>
+</tr>
+<tr>
+        <th>Should have (Importante) </th>
+	<th>5-7</th>
+</tr>
+<tr>
+        <th>Could have (Valor añadido)</th>
+	<th>2-4</th>
+</tr>
+<tr>
+        <th>Won’t have (Descartados)</th>
+	<th>0-1</th>
+</tr>
+
+</table>
