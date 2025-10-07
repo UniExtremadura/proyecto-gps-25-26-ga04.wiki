@@ -524,51 +524,51 @@ Descripción: conjunto de 10 requisitos funcionales sencillos y acotados que pue
 </tr>
 <tr>
         <th>Manuel</th>
-	<th></th>
-	<th></th>
-	<th></th>
-	<th></th>
-	<th></th>
+	<th>4</th>
+	<th>1</th>
+	<th>1</th>
+	<th>0.25</th>
+	<th>1.75</th>
 </tr>
 <tr>
         <th>Víctor</th>
-	<th></th>
-	<th></th>
-	<th></th>
-	<th></th>
-	<th></th>
+	<th>6</th>
+	<th>2</th>
+	<th>1</th>
+	<th>1</th>
+	<th>2</th>
 </tr>
 <tr>
         <th>Sergio</th>
-	<th></th>
-	<th></th>
-	<th></th>
-	<th></th>
-	<th></th>
+	<th>6</th>
+	<th>3</th>
+	<th>0.5</th>
+	<th>0.5</th>
+	<th>2</th>
 </tr>
 <tr>
         <th>José Luis</th>
-	<th></th>
-	<th></th>
-	<th></th>
-	<th></th>
-	<th></th>
+	<th>4</th>
+	<th>1</th>
+	<th>1</th>
+	<th>1</th>
+	<th>1</th>
 </tr>
 <tr>
         <th>Leonardo</th>
-	<th></th>
-	<th></th>
-	<th></th>
-	<th></th>
-	<th></th>
+	<th>4.5</th>
+	<th>1</th>
+	<th>0.5</th>
+	<th>0.5</th>
+	<th>2.5</th>
 </tr>
 <tr>
         <th>TOTAL/Día</th>
-	<th></th>
-	<th></th>
-	<th></th>
-	<th></th>
-	<th></th>
+	<th>24.5</th>
+	<th>8</th>
+	<th>4</th>
+	<th>3.25</th>
+	<th>9.25</th>
 </tr>
 
 </table>
