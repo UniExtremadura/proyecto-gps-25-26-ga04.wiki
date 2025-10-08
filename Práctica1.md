@@ -599,138 +599,33 @@ Descripción: conjunto de 10 requisitos funcionales sencillos y acotados que pue
 
 </table>
 
-<table>
-<tr>
-        <th>Nombre</th>
-	<th>Tipo</th>
-	<th>Prioridad (0-10)</th>
-	<th>Estimación (horas-esfuerzo)</th>
-</tr>
-<tr>
-        <th>RF-1.1 Alta/edición de artista </th>
-	<th>Must have</th>
-	<th>10</th>
-	<th>10</th>
-</tr>
-<tr>
-        <th>RF-1.2 Alta/edición de álbum</th>
-	<th>Must have</th>
-	<th>10</th>
-	<th>10</th>
-</tr>
-<tr>
-        <th>RF-1.3 Subida de pistas y conversión a formatos (MP3, FLAC, WAV).</th>
-	<th>Must have</th>
-	<th>9</th>
-	<th>4</th>
-</tr>
-<tr>
-        <th>RF-1.4 Streaming/preview y descarga post-compra.</th>
-	<th>Must have</th>
-	<th>10</th>
-	<th>4</th>
-</tr>
-<tr>
-        <th>RF-1.5 Búsqueda/filtrado por artista, género, álbum y texto.</th>
-	<th>Must have</th>
-	<th>9</th>
-	<th>7</th>
-</tr>
-<tr>
-        <th>RF-1.6 Noticias y destacados editoriales.</th>
-	<th>Could have</th>
-	<th>4</th>
-	<th>5</th>
-</tr>
-<tr>
-        <th>RF-2.1 Registro/login (email/password, OAuth Google), gestión de perfiles.</th>
-	<th>Must have</th>
-	<th>10</th>
-	<th>5</th>
-</tr>
-<tr>
-        <th>RF-2.2 Roles (admin, artista, fan) y autorización.</th>
-	<th>Must have</th>
-	<th>9</th>
-	<th>5</th>
-</tr>
-<tr>
-        <th>RF-2.3 Carrito, pedidos y pagos con Stripe; facturación.</th>
-	<th>Must have</th>
-	<th>9</th>
-	<th>5</th>
-</tr>
-<tr>
-        <th>RF-2.4 Seguimiento de artistas, likes a pistas/álbumes.</th>
-	<th>Should have</th>
-	<th>7</th>
-	<th>4</th>
-</tr>
-<tr>
-        <th>RF-3.1 Ingesta de eventos: reproducciones, likes, follows, compras.</th>
-	<th>Should have</th>
-	<th>7</th>
-	<th>4</th>
-</tr>
-<tr>
-        <th>RF-3.2 KPIs: reproducciones por artista/álbum, usuarios activos, conversión, ventas por periodo.</th>
-	<th>Must have</th>
-	<th>9</th>
-	<th>6</th>
-</tr>
-<tr>
-        <th>RF-3.3 Rankings: top artistas/álbumes/tracks por periodo.</th>
-	<th>Should have</th>
-	<th>6</th>
-	<th>5</th>
-</tr>
-<tr>
-        <th>RF-3.4 Recomendaciones personalizadas: “Para ti”, similares, continuar escuchando.</th>
-	<th>Could have</th>
-	<th>4</th>
-	<th>4</th>
-</tr>
-<tr>
-        <th>RF-3.5 Tendencias globales y por género.</th>
-	<th>Could have</th>
-	<th>4</th>
-	<th>4</th>
-</tr>
-<tr>
-        <th>RF-3.6 Exportación de métricas para artistas (panel).</th>
-	<th>Should have</th>
-	<th>7</th>
-	<th>6</th>
-</tr>
-<tr>
-        <th>RF-4.1 Descubrir y explorar con listas “Top”, “Novedades”, “Para ti”.</th>
-	<th>Should have</th>
-	<th>7</th>
-	<th>5</th>
-</tr>
-<tr>
-        <th>RF-4.2 Perfil de artista y álbum con previews.</th>
-	<th>Must have</th>
-	<th>8</th>
-	<th>6</th>
-</tr>
-<tr>
-        <th>RF-4.3 Carrito y checkout Stripe.</th>
-	<th>Must have</th>
-	<th>8</th>
-	<th>6</th>
-</tr>
-<tr>
-        <th>RF-4.4 Panel de usuario/artista con actividad y métricas.</th>
-	<th>Should have</th>
-	<th>7</th>
-	<th>5</th>
-</tr>
-<tr>
-        <th>RF-4.5 Gestión de sesión y estados globales (contexts).</th>
-	<th>Must have</th>
-	<th>8</th>
-	<th>5</th>
-</tr>
-
-</table>
+| Nombre | Funcional | MoSCoW | Prioridad (0-10) | Estimación (horas-esfuerzo) |
+|---|---:|:---:|:---:|---:|
+| RF-1.1 Alta/edición de artista | Sí | Must have | 10 | 10 |
+| RF-1.2 Alta/edición de álbum | Sí | Must have | 10 | 10 |
+| RF-1.3 Subida de pistas y conversión a formatos (MP3, FLAC, WAV) | Sí | Must have | 9 | 2 |
+| RF-1.4 Streaming/preview y descarga post-compra | Sí | Must have | 10 | 4 |
+| RF-1.5 Búsqueda/filtrado por artista, género, álbum y texto | Sí | Must have | 9 | 7 |
+| RF-1.6 Noticias y destacados editoriales | Sí | Could have | 4 | 5 |
+| RF-2.1 Registro/login (email/password, OAuth Google), gestión de perfiles | Sí | Must have | 10 | 5 |
+| RF-2.2 Roles (admin, artista, fan) y autorización | Sí | Must have | 9 | 5 |
+| RF-2.3 Carrito, pedidos y pagos con Stripe; facturación | Sí | Must have | 9 | 5 |
+| RF-2.4 Seguimiento de artistas, likes a pistas/álbumes | Sí | Should have | 7 | 4 |
+| RF-3.1 Ingesta de eventos: reproducciones, likes, follows, compras | Sí | Should have | 7 | 4 |
+| RF-3.2 KPIs: reproducciones por artista/álbum, usuarios activos, conversión, ventas por periodo | Sí | Must have | 9 | 6 |
+| RF-3.3 Rankings: top artistas/álbumes/tracks por periodo | Sí | Should have | 6 | 5 |
+| RF-3.4 Recomendaciones personalizadas: “Para ti”, similares, continuar escuchando | Sí | Could have | 4 | 4 |
+| RF-3.5 Tendencias globales y por género | Sí | Could have | 4 | 4 |
+| RF-3.6 Exportación de métricas para artistas (panel) | Sí | Should have | 7 | 6 |
+| RF-4.1 Descubrir y explorar con listas “Top”, “Novedades”, “Para ti” | Sí | Should have | 7 | 5 |
+| RF-4.2 Perfil de artista y álbum con previews | Sí | Must have | 8 | 6 |
+| RF-4.3 Carrito y checkout Stripe | Sí | Must have | 8 | 6 |
+| RF-4.4 Panel de usuario/artista con actividad y métricas | Sí | Should have | 7 | 5 |
+| RF-4.5 Gestión de sesión y estados globales (contexts) | Sí | Must have | 8 | 6 |
+| RNF-1 Escalabilidad horizontal por servicio; BD propia por servicio | No | Must have | 9 | 12 |
+| RNF-2 Observabilidad: logs, métricas y trazas distribuidas | No | Should have | 7 | 8 |
+| RNF-3 Seguridad: JWT, OAuth, RBAC, validación, rate limiting, CORS | No | Must have | 10 | 6 |
+| RNF-4 Rendimiento: p95 < 300 ms en lecturas de catálogo; streaming fluido | No | Must have | 9 | 10 |
+| RNF-5 Consistencia eventual entre servicios mediante eventos | No | Should have | 7 | 8 |
+| RNF-6 Resiliencia: reintentos idempotentes, circuit breakers | No | Should have | 7 | 8 |
+| RNF-7 Privacidad: minimización de datos personales; consentimiento | No | Must have | 9 | 6 |
