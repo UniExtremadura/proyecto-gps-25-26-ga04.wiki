@@ -375,7 +375,7 @@ graph TD;
   - F2: Subida y conversión de audio
     - H3.1: Subir pista (endpoint upload + metadata).
     - H3.2: Encolar conversión de formatos y exponer estado del job.
-    - H4.2: Control de descarga tras pago (acceso restringido). 
+    - H4.1: Control de descarga tras pago (acceso restringido). 
   - F3: Búsqueda y filtros
     - H5.1: Búsqueda por texto (API básica).
     - H5.2: Filtrado por género/álbum/artista (params + UI).
