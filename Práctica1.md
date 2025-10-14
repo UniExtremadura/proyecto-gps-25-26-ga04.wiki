@@ -382,59 +382,59 @@ graph TD;
 
 - Épica E2: Usuarios y pagos (Cuentas / Merch)
   - F4: Autenticación y roles
-    - H7.1: Registro / login (email/password).
-    - H7.2: Editar perfil de usuario (avatar, bio). 
-    - H9.1: Modelo + middleware para roles (RBAC). 
-    - H9.2: UI admin para asignar roles. 
-    - H8.1: OAuth Google (marcar como opcional). 
+    - H6.1: Registro / login (email/password).
+    - H6.2: Editar perfil de usuario (avatar, bio). 
+    - H7.1: OAuth Google. 
+    - H8.1: Modelo + middleware para roles (RBAC). 
+    - H8.2: UI admin para asignar roles. 
   - F5: Carrito y checkout
-    - H10.1: CRUD de carrito (añadir/editar/quitar). 
-    - H10.2: Inicio de checkout con Stripe (cliente). 
-    - H10.3: Webhook Stripe → creación de pedido.
+    - H9.1: CRUD de carrito (añadir/editar/quitar). 
+    - H9.2: Inicio de checkout con Stripe (cliente). 
+    - H9.3: Webhook Stripe → creación de pedido.
 
 - Épica E3: Analítica y recomendaciones
   - F6: Ingesta de eventos
-    - H12.1: Endpoint /events (validación y persistencia/cola).
-    - H12.2: Envío de eventos desde frontend (play/like/purchase). 
+    - H10.1: Endpoint /events (validación y persistencia/cola).
+    - H10.2: Envío de eventos desde frontend (play/like/purchase). 
   - F7: Métricas y rankings
-    - H13.1: Job de agregación diaria para KPIs básicos. 
-    - H13.2: API para consultar KPIs (artista).
-    - H17.1: API export CSV métricas por rango. (H17.1)
-    - H17.2: Botón en panel para descargar métricas. (H17.2)
+    - H11.1: Job de agregación diaria para KPIs básicos. 
+    - H11.2: API para consultar KPIs (artista).
+    - H12.1: API export CSV métricas por rango. (H17.1)
+    - H12.2: Botón en panel para descargar métricas. (H17.2)
   - F8: Recomendaciones básicas
-    - H15.1: Sugerencias "más como este" por tags/géneros.
-    - H15.2: Lista "Para ti" simple basada en historial.
-    - H16.1: Job de tendencias por género.
-    - H16.2: Mostrar tendencias en UI.
+    - H13.1: Sugerencias "más como este" por tags/géneros.
+    - H13.2: Lista "Para ti" simple basada en historial.
+    - H14.1: Job de tendencias por género.
+    - H14.2: Mostrar tendencias en UI.
 
 - Épica E4: Front-end y paneles
   - F9: Descubrir / Explorar
-    - H18.1: Componentes Discover (Top / Novedades).
-    - H18.2: Integración API Discover en frontend. 
+    - H15.1: Componentes Discover (Top / Novedades).
+    - H15.2: Integración API Discover en frontend. 
   - F10: Perfil de artista / álbum
-    - H19.1: Ver perfil de artista (bio, discografía).
-    - H19.2: Página de álbum con player y previews.
+    - H16.1: Ver perfil de artista (bio, discografía).
+    - H16.2: Página de álbum con player y previews.
   - F11: Carrito y checkout (UI)
-    - H20.1: UI del carrito (frontend).
-    - H20.2: Finalizar compra desde UI (checkout).
+    - H17.1: UI del carrito (frontend).
+    - H17.2: Finalizar compra desde UI (checkout).
 
 - Épica E5: Infra / No funcionales (tareas RNF desglosadas como historias)
   - RNF / Infra
-    - H22.1: AuthContext y persistencia sesión + refresh (frontend).
-    - H22.2: Contexts Player y Cart (estado global). 
-    - H23.1: Documentar separación BD/config para servicios (env). 
-    - H23.2: Dockerfile mínimo para contenedorar servicio. 
-    - H24.1: Logs estructurados y métricas básicas.
-    - H24.2: Integrar trazas básicas (opentelemetry/no-op).
-    - H25.1: Middleware JWT + refresh token flow.
-    - H25.2: Rate limiting, CORS y validación input.
-    - H26.1: Revisar índices y optimizar consultas críticas.
-    - H27.1: Esquema de eventos + deduplicación en consumer.
-    - H27.2: Consumidores idempotentes.
-    - H28.1: Reintentos idempotentes para procesadores de jobs.
-    - H28.2: Integrar circuit-breaker en llamadas externas.
-    - H29.1: Flujo consentimiento y minimización de datos (UI+store).
-    - H29.2: Retención y políticas para datos personales (registros).
+    - H18.1: AuthContext y persistencia sesión + refresh (frontend).
+    - H18.2: Contexts Player y Cart (estado global). 
+    - H19.1: Documentar separación BD/config para servicios (env). 
+    - H19.2: Dockerfile mínimo para contenedorar servicio. 
+    - H20.1: Logs estructurados y métricas básicas.
+    - H20.2: Integrar trazas básicas (opentelemetry/no-op).
+    - H21.1: Middleware JWT + refresh token flow.
+    - H21.2: Rate limiting, CORS y validación input.
+    - H22.1: Revisar índices y optimizar consultas críticas.
+    - H23.1: Esquema de eventos + deduplicación en consumer.
+    - H23.2: Consumidores idempotentes.
+    - H24.1: Reintentos idempotentes para procesadores de jobs.
+    - H24.2: Integrar circuit-breaker en llamadas externas.
+    - H25.1: Flujo consentimiento y minimización de datos (UI+store).
+    - H25.2: Retención y políticas para datos personales (registros). 
 
 ### 7. Trazabilidad (arquitectura actual → microservicios)
 - Cuentas: extraer desde `AccountController.js`, `AccountRoutes.js`, `Account.js`, `AccountDAO.js`.
