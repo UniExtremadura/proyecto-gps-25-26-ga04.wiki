@@ -1,12 +1,9 @@
-# Informe del Segundo Trabajo Práctico de Gestión de Proyectos Software (GPS) - GA04-GPS25
-
----
+# Informe del Segundo Trabajo Práctico de Gestión de Proyectos Software- GA04-GPS25
 
 ## 1. Introducción
 
 El presente informe documenta la implementación y configuración del proyecto **GA04-GPS25** en **JIRA**, como parte del Segundo Trabajo Práctico de Gestión de Proyectos Software. El objetivo principal fue trasladar la planificación inicial del proyecto (basada en requisitos) a la herramienta JIRA, utilizando la metodología **Scrum** y cumpliendo con el requisito de detallar el trabajo hasta el nivel de **Subtarea** para garantizar la gestión del progreso individual.
 
----
 
 ## 2. Configuración del Proyecto en JIRA (Metodología Scrum)
 
@@ -19,7 +16,7 @@ La práctica se centró en establecer la estructura ágil adecuada para la gesti
 | **Organización** | `GA04-GPS25` | Contenedor principal para la gestión de usuarios y licencias. |
 | **Proyecto** | `GA04-GPS25` | Proyecto de tipo **Scrum** para habilitar el *Backlog*, *Sprints* y reportes ágiles. |
 
-### 2.2. Jerarquía de Incidencias (Scrum Adaptado)
+### 2.2. Jerarquía de Incidencias
 
 La planificación se estructuró de forma jerárquica para permitir una gestión detallada y la asignación individual del trabajo.
 
@@ -30,7 +27,6 @@ La planificación se estructuró de forma jerárquica para permitir una gestión
 | **Nivel 2** | **Tarea** / **Gestión** | **Actividad Transversal / No funcional** | Utilizada para trabajo que no genera valor de negocio directo (e.g., **Grooming, planning, review, retrospective**). |
 | **Nivel 3** | **Subtarea** | Unidad mínima de trabajo | **Unidad mínima de trabajo, asignada a un solo miembro** (se usa para desglosar Historias o Tareas de Gestión). |
 
----
 
 ## 3. Proceso de Traslado y Asignación de la Planificación
 
@@ -53,8 +49,6 @@ Para asegurar la claridad y trazabilidad, se cumplió con la siguiente documenta
 * **Gestión de Vínculos/Precedencias:** Se establecieron enlaces de dependencia entre Historias o Tareas de Gestión.
 * **Creación de Épicas y Sprints:** La totalidad del *backlog* fue organizado bajo Épicas y distribuido en los **Sprints** definidos.
 
----
-
 ## 4. Análisis de Asignación y Conclusiones
 
 ### 4.1. Asignación y Carga de Trabajo (Análisis de Informes de JIRA)
@@ -66,16 +60,13 @@ El análisis de la asignación,indica una distribución estratégica de las resp
 | **Leonardo, Victor, Manuel** | **Ejecución Funcional:** Tareas y Subtareas de la mayor parte de las Historias de Usuario. | Alto número de **Subtareas Asignadas** . |
 | **Sergio y Jose Luis** | **Gestión Estructural:** Tareas transversales, documentación y gestión de interdependencias. | Alto número de **Vínculos Creados** y tareas de **Tipo "Gestión"**  asignadas. |
 
-
 ### 4.2. Conclusiones Finales
 
-1.  **Flexibilidad de JIRA con Scrum/UP:** JIRA permitió implementar un marco **Scrum** para las entregas (*Sprints*) cumpliendo así con los requisitos detallados de la planificación.
+1.  **Flexibilidad de JIRA con Scrum:** JIRA permitió implementar un marco **Scrum** para las entregas (*Sprints*) cumpliendo así con los requisitos detallados de la planificación.
 2.  **Transparencia y Trazabilidad:** Los elementos de documentación obligatorios (Codificación, Labels, Descripciones y Vínculos) hicieron que el *Backlog* fuera completamente **transparente**, permitiendo a cualquier miembro del equipo (o al *Product Owner*) entender la relación entre un Requisito de alto nivel (Épica) y la tarea técnica individual (Subtarea).
 3.  **Valor de la Asignación Detallada:** Al asignar el trabajo únicamente a nivel de **Subtarea**, se aseguró que cada tarea tuviera un único responsable, facilitando el seguimiento diario del progreso y la identificación rápida de posibles bloqueos o sobrecargas de trabajo.
 
----
-
-#Inclusión y análisis de informes de Jira
+## 5. Inclusión y análisis de informes de Jira
 El gráfico presentado muestra la evolución del número de actividades en diferentes estados dentro del flujo de trabajo: Por hacer, En curso y Listo. En el eje horizontal se representan las fechas, que abarcan del 15 al 28 de octubre, mientras que en el eje vertical se muestra el recuento de actividades registradas en cada estado.
 
 A lo largo del periodo observado, se aprecia que desde el 15 hasta el 26 de octubre el número de tareas en estado Por hacer se mantiene constante alrededor de 18. Sin embargo, a partir del 27 de octubre se produce un incremento abrupto que eleva el total a casi 80 actividades. Este cambio repentino sugiere que durante esa fecha se registró o planificó una gran cantidad de nuevas tareas dentro del proyecto. Por otro lado, los estados En curso y Listo prácticamente no muestran variaciones, lo cual indica que el flujo de trabajo está concentrado principalmente en la fase inicial, sin evidencias de tareas en progreso o finalizadas.
@@ -86,9 +77,9 @@ Desde una perspectiva operativa, el gráfico revela un desequilibrio en el flujo
 
 En conclusión, el informe evidencia un incremento repentino de tareas pendientes y la ausencia de progreso en las fases siguientes. Se recomienda revisar la configuración de los filtros de fecha y los estados del tablero, verificar la correcta asignación de tareas y analizar la capacidad del equipo para abordar el nuevo volumen de trabajo. Además, sería útil complementar este análisis con un gráfico de flujo acumulado que permita observar la evolución real del trabajo completado a lo largo del tiempo.
 
-#  Acta de Reunión de Revisión y Aprobación del Backlog (Jira)
+## 6.Acta de Reunión de Revisión y Aprobación del Backlog (Jira)
 
-##  Información General
+### 6.1 Información General
 
 | Campo | Detalle |
 | :--- | :--- |
@@ -99,7 +90,7 @@ En conclusión, el informe evidencia un incremento repentino de tareas pendiente
 | **Lugar/Medio:** | Reunión Virtual |
 | **Convocada por:** | [Líder de Proyecto/Scrum Master] |
 
-##  Asistentes
+###  6.2 Asistentes
 
 | Nombre | Rol en el Proyecto |
 | :--- | :--- |
@@ -109,20 +100,16 @@ En conclusión, el informe evidencia un incremento repentino de tareas pendiente
 | **Sergio** | Gestión Estructural y Trazabilidad |
 | **Jose Luis** | Gestión Estructural y Trazabilidad |
 
----
-
-##  Puntos de la Agenda
+###  6.3 Puntos de la Agenda
 
 1.  Presentación y Validación de la Configuración del Proyecto en JIRA.
 2.  Aprobación de la Jerarquía de Tareas (Épica, Historia, Tarea, Subtarea).
 3.  Revisión de la Asignación de Roles y Carga de Trabajo (Análisis de Informes JIRA).
 4.  Acuerdos Finales para el Inicio de Sprints.
 
----
+## 7. Resumen y Discusiones
 
-## Resumen y Discusiones (Con Enfoque en JIRA)
-
-### 1. Presentación de la Estructura Ágil en JIRA
+### 7.1 Presentación de la Estructura Ágil en JIRA
 
 El equipo presentó la configuración del proyecto `GA04-GPS25` bajo la metodología **Scrum** en la herramienta JIRA, cumpliendo con la necesidad de gestionar el progreso individual.
 
@@ -132,31 +119,27 @@ El equipo presentó la configuración del proyecto `GA04-GPS25` bajo la metodolo
     * **Nivel 2: Historia** (Unidad de Valor/Funcional) y **Tarea/Gestión** (Actividades Transversales).
     * **Nivel 3: Subtarea** (Unidad de trabajo individual).
 
-### 2. Revisión de Estándares de Documentación y Trazabilidad
+### 7.2 Revisión de Estándares de Documentación y Trazabilidad
 
 Se revisaron los mecanismos implementados para asegurar la calidad y trazabilidad del *Backlog*.
 
 * **Trazabilidad:** Se validó el uso de **Codificación en los Nombres** (ej. `HX.i`) y **Labels** (ej. `Épicas`, `Gestión-X`) para facilitar la clasificación y los reportes de JIRA.
 * **Precedencias (Vínculos):** Se confirmó la creación de vínculos de dependencia entre Historias y Tareas de Gestión, asegurando la **trazabilidad** y el orden lógico de ejecución.
 
-### 3. Análisis de la Asignación y Carga de Trabajo
+### 7.3 Análisis de la Asignación y Carga de Trabajo
 
 Se presentó el análisis de la asignación estratégica del trabajo, según lo documentado en los informes generados por JIRA:
 
 * **Equipo de Ejecución Funcional (Leonardo, Victor, Manuel):** Se observó una **alta carga de Subtareas asignadas**, enfocadas en la **Ejecución del Sprint** (Análisis, Diseño, Implementación, Pruebas).
 * **Equipo de Gestión Estructural (Sergio, Jose Luis):** Se validó su enfoque en **Tareas de Gestión** (planning, review, retrospective) y la creación de un **alto número de Vínculos**, clave para la **Garantía de Estructura y Trazabilidad**.
 
----
-
-## Decisiones Clave
+## 8. Decisiones Clave
 
 1.  **Aprobación del Framework JIRA:** Se **aprueba formalmente** la estructura del proyecto `GA04-GPS25` en JIRA, incluyendo la jerarquía de incidencias y los estándares de documentación definidos.
 2.  **Validación de Asignación:** Se **valida la distribución de responsabilidades** (Ejecución Funcional vs. Gestión Estructural) como una estrategia efectiva para la transparencia y el seguimiento individual.
 3.  **Confirmación de Trazabilidad:** Se considera que el *Backlog* es ahora **completamente transparente**, conectando efectivamente los Requisitos (Épica/Historia) con el trabajo técnico individual (Subtarea).
 
----
-
-## Tareas y Acciones Asignadas (Próximos Pasos en JIRA)
+## 9. Tareas y Acciones Asignadas (Próximos Pasos en JIRA)
 
 | Acción/Tarea | Responsable  | Fecha Límite | Observaciones |
 | :--- | :--- | :--- | :--- |
