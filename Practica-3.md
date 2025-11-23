@@ -75,8 +75,8 @@ El gráfico de Burn-down del Sprint actual muestra una **meseta (línea plana)**
 
 ### 6.2 Asistentes
 
-*   **Equipo de Desarrollo:** Leonardo, Victor, Manuel.
-*   **Scrum Master / Gestión:** Sergio, Jose Luis.
+*   **Equipo de Desarrollo:** Sergio, Victor, Manuel.
+*   **Scrum Master / Gestión:** Leonardo, Jose Luis.
 
 ### 6.3 Puntos de la Agenda
 
