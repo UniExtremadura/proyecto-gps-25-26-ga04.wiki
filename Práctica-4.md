@@ -193,8 +193,23 @@ Tras revisión exhaustiva del código, se determinó que este hallazgo constituy
 **Decisión:**  
 Se documenta como falso positivo y se mantiene el código sin modificaciones, preservando la integridad arquitectónica del servicio.
 
+### 5. Justificación Técnica de los Cambios de Leonardo Toro Reyman
 
-## 5. Dificultades y Consideraciones Técnicas
+#### 5.1 Diagnóstico
+- Se identificaron vulnerabilidades de inyección NoSQL en los métodos de acceso a datos de varios servicios, así como problemas de path injection en controladores que manejan rutas de sistema de archivos.
+- Los análisis de SonarCloud y las auditorías de código revelaron estos problemas en los siguientes archivos: `AccountDAO.js`, `AlbumDAO.js`, `AccountController.js`, `AlbumController.js`.
+
+#### 5.2 Intervención
+- Se implementaron medidas de validación y saneado de entradas en todos los puntos críticos identificados, utilizando técnicas como whitelisting de campos, coerción de tipos y validación de ObjectIds.
+- Se reforzaron los controles en los controladores para asegurar que los datos manipulados provinieran únicamente de fuentes confiables y estuvieran en el formato esperado.
+- Se realizaron pruebas exhaustivas para verificar que las vulnerabilidades fueran efectivamente mitigadas y que no se introdujeran regresiones.
+
+#### 5.3 Evidencia
+- Los análisis estáticos posteriores a las correcciones mostraron una disminución significativa en el número de vulnerabilidades y code smells relacionados con inyecciones y manejo de datos sensibles.
+- Las pruebas de penetración realizadas confirmaron que los vectores de ataque conocidos estaban debidamente mitigados.
+
+
+## 6. Dificultades y Consideraciones Técnicas
 
 - **Validación exhaustiva:**  
   La principal complejidad residió en garantizar la validación de todos los puntos de entrada sin afectar la funcionalidad legítima del sistema. Se optó por una estrategia de whitelisting y control de tipos, minimizando el riesgo de regresión.
@@ -211,7 +226,7 @@ Se documenta como falso positivo y se mantiene el código sin modificaciones, pr
 - **Gestión de falsos positivos:**  
   Fue necesario distinguir entre problemas reales y falsos positivos reportados por SonarCloud, documentando adecuadamente las decisiones técnicas para futuras auditorías.
 
-## 6. Recomendaciones de Mejora Continua
+## 7. Recomendaciones de Mejora Continua
 
 - Mantener la validación y el saneado de entradas como principio inmutable en todos los endpoints que interactúan con la base de datos.
 - Segregar los flujos de actualización de perfil y cambio de contraseña, aplicando validaciones y hashing en endpoints dedicados.
@@ -222,6 +237,6 @@ Se documenta como falso positivo y se mantiene el código sin modificaciones, pr
 - Completar la migración de cualquier código JavaScript residual en el servicio de estadísticas a Python para mantener consistencia tecnológica.
 - Establecer un proceso formal de revisión de falsos positivos de SonarCloud para evitar cambios innecesarios que puedan introducir regresiones.
 
-## 7. Conclusión
+## 8. Conclusión
 
 Las acciones emprendidas han elevado el rigor y la robustez del servicio de usuarios, servicio de contenidos y servicio de estadísticas, eliminando vulnerabilidades críticas de inyección NoSQL y path injection, así como múltiples code smells relacionados con mantenibilidad. La migración estratégica del servicio de estadísticas a Python demostró ser una solución efectiva para resolver problemas sistémicos de calidad de código. El proyecto queda alineado con los estándares de referencia en ingeniería de software seguro. Se recomienda mantener una cultura de mejora continua y revisión sistemática para preservar la excelencia alcanzada.
