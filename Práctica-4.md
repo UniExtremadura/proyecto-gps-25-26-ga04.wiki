@@ -208,8 +208,95 @@ Se documenta como falso positivo y se mantiene el código sin modificaciones, pr
 - Los análisis estáticos posteriores a las correcciones mostraron una disminución significativa en el número de vulnerabilidades y code smells relacionados con inyecciones y manejo de datos sensibles.
 - Las pruebas de penetración realizadas confirmaron que los vectores de ataque conocidos estaban debidamente mitigados.
 
+## 6. Justificación Técnica de los Cambios de Manuel Alonso González
+### 6.1 Diagnóstico
 
-## 6. Dificultades y Consideraciones Técnicas
+Durante la auditoría de seguridad y calidad realizada con SonarCloud y revisiones manuales del repositorio, se identificaron tres problemas relevantes en distintos módulos del servicio de usuarios y del servicio de contenidos:
+
+a) Imports innecesarios o no utilizados
+
+SonarCloud reportó múltiples incidencias relacionadas con imports declarados pero nunca utilizados en varios archivos JavaScript.
+Estos imports representan un problema porque:
+
+Incrementan el peso del bundle y ralentizan la carga.
+
+Reducen la mantenibilidad al introducir dependencias no necesarias.
+
+Aumentan la complejidad de lectura del código.
+
+Pueden provocar acoplamientos accidentales a módulos que no deberían estar relacionados.
+
+b) Exposición de hashes de contraseñas en accounts.json
+
+Se detectó que el archivo accounts.json contenía hashes de contraseñas reales, incluidos dentro del repositorio.
+Aunque los hashes no son contraseñas en texto plano, su presencia supone un riesgo crítico:
+
+Permiten ataques de brute-force offline para recuperar contraseñas.
+
+Comprometen la confidencialidad y privacidad de usuarios.
+
+Facilitan accesos no autorizados en caso de repetición de contraseñas.
+
+Suponen una violación directa de las políticas de seguridad y protección de datos.
+
+c) Violación de trust boundaries por exposición de secretos
+
+La presencia de hashes en un repositorio accesible para múltiples roles implica una rotura del límite de confianza:
+
+Personas que no necesitan conocer estos datos podrían leerlos.
+
+Los secretos quedan expuestos en forks, clones y pipelines de CI/CD.
+
+Se pierde control sobre la distribución del secreto una vez publicado.
+
+La severidad de esta violación depende del rol de quienes tengan acceso al repositorio, pudiendo derivar en compromisos graves del sistema.
+
+### 6.2 Intervención
+a) Eliminación completa de imports innecesarios
+
+Se revisaron los módulos afectados y se eliminaron todos los imports no utilizados.
+
+Se reorganizaron los imports restantes siguiendo criterios de claridad, orden lógico y cohesión de dependencias.
+
+Se añadieron reglas de análisis estático para prevenir que el problema reaparezca en el futuro.
+
+b) Eliminación definitiva del archivo accounts.json
+
+Dado que el archivo contenía hashes de contraseñas y suponía un riesgo crítico de seguridad, la solución más adecuada fue:
+
+Eliminar por completo accounts.json del repositorio.
+
+Verificar que no existieran réplicas en ramas antiguas, dumps o directorios auxiliares.
+
+Actualizar el .gitignore para evitar que cualquier archivo similar sea añadido accidentalmente en el futuro.
+
+Recomendar la rotación de las contraseñas afectadas en caso de que correspondieran a usuarios reales.
+
+Con ello se elimina totalmente la exposición de hashes y se restablece la confidencialidad del sistema.
+
+c) Restauración de trust boundaries
+
+Para garantizar que los límites de confianza quedaran correctamente definidos:
+
+Se eliminaron todos los secretos o datos sensibles expuestos dentro del repositorio.
+
+Se reforzaron las prácticas de control de acceso basadas en “need to know”.
+
+Se incorporaron recomendaciones sobre cómo generar datos ficticios seguros para entornos de desarrollo.
+
+Se revisaron las rutas del CI/CD para asegurar que no persistan copias del archivo eliminado.
+
+### 6.3 Evidencia
+
+SonarCloud dejó de reportar problemas relacionados con exposición de secretos y filtración de contraseñas tras la eliminación de accounts.json.
+
+La auditoría posterior confirmó que no existían archivos adicionales con información sensible.
+
+Los análisis estáticos evidenciaron una reducción en los code smells relativos a imports innecesarios.
+
+Las fronteras de confianza quedaron restauradas al eliminar completamente el archivo que contenía hashes expuestos.
+
+## 7. Dificultades y Consideraciones Técnicas
 
 - **Validación exhaustiva:**  
   La principal complejidad residió en garantizar la validación de todos los puntos de entrada sin afectar la funcionalidad legítima del sistema. Se optó por una estrategia de whitelisting y control de tipos, minimizando el riesgo de regresión.
@@ -226,7 +313,7 @@ Se documenta como falso positivo y se mantiene el código sin modificaciones, pr
 - **Gestión de falsos positivos:**  
   Fue necesario distinguir entre problemas reales y falsos positivos reportados por SonarCloud, documentando adecuadamente las decisiones técnicas para futuras auditorías.
 
-## 7. Recomendaciones de Mejora Continua
+## 8. Recomendaciones de Mejora Continua
 
 - Mantener la validación y el saneado de entradas como principio inmutable en todos los endpoints que interactúan con la base de datos.
 - Segregar los flujos de actualización de perfil y cambio de contraseña, aplicando validaciones y hashing en endpoints dedicados.
@@ -237,6 +324,6 @@ Se documenta como falso positivo y se mantiene el código sin modificaciones, pr
 - Completar la migración de cualquier código JavaScript residual en el servicio de estadísticas a Python para mantener consistencia tecnológica.
 - Establecer un proceso formal de revisión de falsos positivos de SonarCloud para evitar cambios innecesarios que puedan introducir regresiones.
 
-## 8. Conclusión
+## 9. Conclusión
 
 Las acciones emprendidas han elevado el rigor y la robustez del servicio de usuarios, servicio de contenidos y servicio de estadísticas, eliminando vulnerabilidades críticas de inyección NoSQL y path injection, así como múltiples code smells relacionados con mantenibilidad. La migración estratégica del servicio de estadísticas a Python demostró ser una solución efectiva para resolver problemas sistémicos de calidad de código. El proyecto queda alineado con los estándares de referencia en ingeniería de software seguro. Se recomienda mantener una cultura de mejora continua y revisión sistemática para preservar la excelencia alcanzada.
