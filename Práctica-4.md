@@ -208,93 +208,57 @@ Se documenta como falso positivo y se mantiene el código sin modificaciones, pr
 - Los análisis estáticos posteriores a las correcciones mostraron una disminución significativa en el número de vulnerabilidades y code smells relacionados con inyecciones y manejo de datos sensibles.
 - Las pruebas de penetración realizadas confirmaron que los vectores de ataque conocidos estaban debidamente mitigados.
 
-## 6. Justificación Técnica de los Cambios de Manuel Alonso González
-### 6.1 Diagnóstico
+# **6. Justificación Técnica de los Cambios de Manuel Alonso González**
+## 6.1 Diagnóstico
+Durante la auditoría de seguridad y calidad realizada con SonarCloud y mediante revisión manual del repositorio, se identificaron tres problemas principales en distintos módulos del servicio de usuarios y del servicio de contenidos:
 
-Durante la auditoría de seguridad y calidad realizada con SonarCloud y revisiones manuales del repositorio, se identificaron tres problemas relevantes en distintos módulos del servicio de usuarios y del servicio de contenidos:
+**a) Imports innecesarios o no utilizados**
+SonarCloud detectó múltiples casos de **imports que no eran utilizados** dentro de varios archivos JavaScript.  
+Estos imports generan problemas como:
+- Aumento innecesario del peso del bundle.
+- Reducción de la mantenibilidad y claridad del código.
+- Posible creación de dependencias accidentales o acoplamiento innecesario entre módulos.
+- Distracción durante la revisión de código y mayor complejidad cognitiva.
 
-a) Imports innecesarios o no utilizados
+**b) Exposición de hashes de contraseñas en `accounts.json`**
+Se identificó que el archivo **`accounts.json` contenía hashes de contraseñas**, lo cual constituye una vulnerabilidad crítica.  
+Aunque los hashes no representan contraseñas en texto plano, su presencia en un repositorio con múltiples colaboradores implica riesgos severos:
+- Permiten ataques de **fuerza bruta offline**.
+- Comprometen la privacidad y seguridad de los datos de usuario.
+- Pueden ser utilizados para acceder a cuentas si los usuarios reutilizan contraseñas.
+- Suponen una violación directa de las políticas de confidencialidad y seguridad.
 
-SonarCloud reportó múltiples incidencias relacionadas con imports declarados pero nunca utilizados en varios archivos JavaScript.
-Estos imports representan un problema porque:
+**c) Violación de trust boundaries por exposición de secretos**
+La exposición de hashes en un repositorio accesible a múltiples roles rompe los **límites de confianza** establecidos para el sistema:
+- Colaboradores sin necesidad de conocer esos datos pueden acceder a ellos.
+- Los secretos expuestos se propagan a forks, clones y pipelines CI/CD.
+- El equipo pierde control sobre la distribución del secreto una vez publicado.
+La gravedad de esta violación depende del rol y nivel de permisos de los actores con acceso al repositorio.
+## 6.2 Intervención
+**a) Eliminación de imports innecesarios**
+- Se revisaron los archivos afectados y se eliminaron todos los imports no utilizados.
+- Se reorganizaron las dependencias restantes siguiendo criterios de claridad y cohesión.   
+- Se añadieron reglas adicionales de análisis estático para prevenir la reintroducción de imports innecesarios.
 
-Incrementan el peso del bundle y ralentizan la carga.
+**b) Eliminación definitiva del archivo `accounts.json`**
+Debido a que contenía hashes de contraseñas expuestos, la solución adoptada fue:
+- **Eliminar completamente `accounts.json` del repositorio**.
+- Verificar que no existieran copias residuales en ramas antiguas, directorios temporales o dumps.
+- Incluir el archivo en **`.gitignore`** para evitar su futura incorporación accidental.
+- Recomendar la **rotación de las contraseñas** asociadas si correspondían a usuarios reales.
+Esta acción elimina por completo el riesgo de almacenamiento o exposición accidental de contraseñas, incluso en forma de hash.
 
-Reducen la mantenibilidad al introducir dependencias no necesarias.
-
-Aumentan la complejidad de lectura del código.
-
-Pueden provocar acoplamientos accidentales a módulos que no deberían estar relacionados.
-
-b) Exposición de hashes de contraseñas en accounts.json
-
-Se detectó que el archivo accounts.json contenía hashes de contraseñas reales, incluidos dentro del repositorio.
-Aunque los hashes no son contraseñas en texto plano, su presencia supone un riesgo crítico:
-
-Permiten ataques de brute-force offline para recuperar contraseñas.
-
-Comprometen la confidencialidad y privacidad de usuarios.
-
-Facilitan accesos no autorizados en caso de repetición de contraseñas.
-
-Suponen una violación directa de las políticas de seguridad y protección de datos.
-
-c) Violación de trust boundaries por exposición de secretos
-
-La presencia de hashes en un repositorio accesible para múltiples roles implica una rotura del límite de confianza:
-
-Personas que no necesitan conocer estos datos podrían leerlos.
-
-Los secretos quedan expuestos en forks, clones y pipelines de CI/CD.
-
-Se pierde control sobre la distribución del secreto una vez publicado.
-
-La severidad de esta violación depende del rol de quienes tengan acceso al repositorio, pudiendo derivar en compromisos graves del sistema.
-
-### 6.2 Intervención
-a) Eliminación completa de imports innecesarios
-
-Se revisaron los módulos afectados y se eliminaron todos los imports no utilizados.
-
-Se reorganizaron los imports restantes siguiendo criterios de claridad, orden lógico y cohesión de dependencias.
-
-Se añadieron reglas de análisis estático para prevenir que el problema reaparezca en el futuro.
-
-b) Eliminación definitiva del archivo accounts.json
-
-Dado que el archivo contenía hashes de contraseñas y suponía un riesgo crítico de seguridad, la solución más adecuada fue:
-
-Eliminar por completo accounts.json del repositorio.
-
-Verificar que no existieran réplicas en ramas antiguas, dumps o directorios auxiliares.
-
-Actualizar el .gitignore para evitar que cualquier archivo similar sea añadido accidentalmente en el futuro.
-
-Recomendar la rotación de las contraseñas afectadas en caso de que correspondieran a usuarios reales.
-
-Con ello se elimina totalmente la exposición de hashes y se restablece la confidencialidad del sistema.
-
-c) Restauración de trust boundaries
-
-Para garantizar que los límites de confianza quedaran correctamente definidos:
-
-Se eliminaron todos los secretos o datos sensibles expuestos dentro del repositorio.
-
-Se reforzaron las prácticas de control de acceso basadas en “need to know”.
-
-Se incorporaron recomendaciones sobre cómo generar datos ficticios seguros para entornos de desarrollo.
-
-Se revisaron las rutas del CI/CD para asegurar que no persistan copias del archivo eliminado.
-
-### 6.3 Evidencia
-
-SonarCloud dejó de reportar problemas relacionados con exposición de secretos y filtración de contraseñas tras la eliminación de accounts.json.
-
-La auditoría posterior confirmó que no existían archivos adicionales con información sensible.
-
-Los análisis estáticos evidenciaron una reducción en los code smells relativos a imports innecesarios.
-
-Las fronteras de confianza quedaron restauradas al eliminar completamente el archivo que contenía hashes expuestos.
+**c) Restauración de trust boundaries**
+Para asegurar la correcta delimitación de fronteras de confianza:
+- Se eliminaron todos los datos sensibles expuestos dentro del repositorio.
+- Se reforzó el principio de “need to know” para el acceso a datos críticos.
+- Se estableció una guía interna para la generación de datos de ejemplo no sensibles.
+- Se revisaron pipelines y flujos de CI/CD para garantizar que no contuvieran copias del archivo eliminado.
+## 6.3 Evidencia
+- SonarCloud confirmó la eliminación de todos los problemas relacionados con **exposición de secretos** tras borrar `accounts.json`.
+- No se encontraron archivos adicionales con información sensible en el repositorio después de la limpieza.
+- Los code smells relacionados con imports innecesarios desaparecieron tras el refactor.
+- Los límites de confianza se restablecieron completamente al eliminar la filtración de datos sensibles.
 
 ## 7. Dificultades y Consideraciones Técnicas
 
